@@ -320,6 +320,15 @@ export class InfraConfigService implements OnModuleInit, OnModuleDestroy {
         } else {
           return configMap.MAILER_SMTP_URL && configMap.MAILER_ADDRESS_FROM;
         }
+      case AuthProvider.OIDC:
+        return (
+          configMap.OIDC_CLIENT_ID &&
+          configMap.OIDC_CLIENT_SECRET &&
+          configMap.OIDC_CALLBACK_URL &&
+          configMap.OIDC_SCOPE &&
+          configMap.OIDC_AUTHORIZATION_URL &&
+          configMap.OIDC_USER_PROFILE_URL
+        );
       default:
         return false;
     }

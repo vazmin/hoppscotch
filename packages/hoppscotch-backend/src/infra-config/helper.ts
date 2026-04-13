@@ -58,6 +58,15 @@ export function getAuthProviderRequiredKeys(
       InfraConfigEnum.GITHUB_CALLBACK_URL,
       InfraConfigEnum.GITHUB_SCOPE,
     ],
+    [AuthProvider.OIDC]: [
+      InfraConfigEnum.OIDC_CLIENT_ID,
+      InfraConfigEnum.OIDC_CLIENT_SECRET,
+      InfraConfigEnum.OIDC_CALLBACK_URL,
+      InfraConfigEnum.OIDC_SCOPE,
+      InfraConfigEnum.OIDC_AUTHORIZATION_URL,
+      InfraConfigEnum.OIDC_USER_PROFILE_URL,
+      InfraConfigEnum.OIDC_TOKEN_URL,
+    ],
     [AuthProvider.MICROSOFT]: [
       InfraConfigEnum.MICROSOFT_CLIENT_ID,
       InfraConfigEnum.MICROSOFT_CLIENT_SECRET,
@@ -306,6 +315,41 @@ export async function getDefaultInfraConfigs(): Promise<DefaultInfraConfig[]> {
     {
       name: InfraConfigEnum.MICROSOFT_TENANT,
       value: null,
+      isEncrypted: false,
+    },
+    {
+      name: InfraConfigEnum.OIDC_CLIENT_ID,
+      value: encrypt(process.env.OIDC_CLIENT_ID),
+      isEncrypted: true,
+    },
+    {
+      name: InfraConfigEnum.OIDC_CLIENT_SECRET,
+      value: encrypt(process.env.OIDC_CLIENT_SECRET),
+      isEncrypted: true,
+    },
+    {
+      name: InfraConfigEnum.OIDC_CALLBACK_URL,
+      value: process.env.OIDC_CALLBACK_URL,
+      isEncrypted: false,
+    },
+    {
+      name: InfraConfigEnum.OIDC_SCOPE,
+      value: process.env.OIDC_SCOPE,
+      isEncrypted: false,
+    },
+    {
+      name: InfraConfigEnum.OIDC_AUTHORIZATION_URL,
+      value: process.env.OIDC_AUTHORIZATION_URL,
+      isEncrypted: false,
+    },
+    {
+      name: InfraConfigEnum.OIDC_USER_PROFILE_URL,
+      value: process.env.OIDC_USER_PROFILE_URL,
+      isEncrypted: false,
+    },
+    {
+      name: InfraConfigEnum.OIDC_TOKEN_URL,
+      value: process.env.OIDC_TOKEN_URL,
       isEncrypted: false,
     },
     {

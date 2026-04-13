@@ -30,6 +30,7 @@ import { AUTH_PROVIDER_NOT_SPECIFIED } from 'src/errors';
 import { ConfigService } from '@nestjs/config';
 import { throwHTTPErr } from 'src/utils';
 import { UserLastLoginInterceptor } from 'src/interceptors/user-last-login.interceptor';
+import { OidcSSOGuard } from './guards/oidc-sso.guard';
 
 @UseGuards(ThrottlerBehindProxyGuard)
 @Controller({ path: 'auth', version: '1' })
@@ -125,6 +126,33 @@ export class AuthController {
       this.configService,
     );
   }
+
+    /**
+   ** Route to initiate SSO auth via Github
+   */
+   @Get('oidc')
+   @UseGuards(OidcSSOGuard)
+   async oidcAuth(@Request() req) {}
+ 
+   /**
+    ** Callback URL for Github SSO
+    * @see https://auth0.com/docs/get-started/authentication-and-authorization-flow/authorization-code-flow#how-it-works
+    */
+   @Get('oidc/callback')
+   @SkipThrottle()
+   @UseGuards(OidcSSOGuard)
+   @UseInterceptors(UserLastLoginInterceptor)
+   async oidcAuthRedirect(@Request() req, @Res() res) {
+     const authTokens = await this.authService.generateAuthTokens(req.user.uid);
+     if (E.isLeft(authTokens)) throwHTTPErr(authTokens.left);
+     authCookieHandler(
+       res,
+       authTokens.right,
+       true,
+       req.authInfo.state.redirect_uri,
+       this.configService,
+     );
+   }
 
   /**
    ** Route to initiate SSO auth via Github

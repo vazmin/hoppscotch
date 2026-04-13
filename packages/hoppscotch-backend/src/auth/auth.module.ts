@@ -16,6 +16,7 @@ import {
   isInfraConfigTablePopulated,
 } from 'src/infra-config/helper';
 import { InfraConfigModule } from 'src/infra-config/infra-config.module';
+import { OidcStrategy } from './strategies/oidc.strategy';
 
 @Module({
   imports: [
@@ -55,6 +56,9 @@ export class AuthModule {
         : []),
       ...(authProviderCheck(AuthProvider.MICROSOFT, allowedAuthProviders)
         ? [MicrosoftStrategy]
+        : []),
+      ...(authProviderCheck(AuthProvider.OIDC, allowedAuthProviders)
+        ? [OidcStrategy]
         : []),
     ];
 
